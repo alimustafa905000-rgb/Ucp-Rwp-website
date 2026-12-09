@@ -1,6 +1,7 @@
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useRef, useState } from 'react';
 import toast from 'react-hot-toast';
+import { contactsService } from '../../admin/services';
 import { useReveal } from '../../hooks/useScrollEffects';
 import styles from './Contact.module.css';
 
@@ -55,13 +56,31 @@ export default function Contact() {
       return;
     }
 
+    // Keep a copy in the admin inbox so staff can follow up later
+    try {
+      contactsService.create({
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        city: form.elements['city'].value.trim(),
+        interest: form.elements['interest'].value,
+        message: values.message,
+        status: 'unread',
+        createdAt: new Date().toISOString(),
+      });
+    } catch (err) {
+      console.error('Could not save the message to the inbox:', err);
+    }
+
     const subject = form.elements['subject'].value;
     const body =
       `Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\n` +
       `City: ${form.elements['city'].value}\nInterest: ${form.elements['interest'].value}\nMessage:\n${values.message}`;
 
     window.location.href = `mailto:Principal.rawalpindi@ucp.edu.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    toast.success('Your email app will open with a pre-filled message. Please review and send.');
+    toast.success('Message saved. Your email app will open with a pre-filled message to review and send.');
+    form.reset();
+    setCharCount(0);
   }
 
   return (
