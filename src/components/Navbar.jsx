@@ -38,8 +38,8 @@ export default function Navbar({ scrolled }) {
       <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
         <div className="nav-inner">
           <div className="nav-left">
-            <NavLink to="/Home.jsx" className="logo-link">
-              
+            <NavLink to="/" className="logo-link">
+
               <img
                 src="/images/team/logo-1.png"
                 alt="UCP Logo"
@@ -52,8 +52,8 @@ export default function Navbar({ scrolled }) {
               />
             </NavLink>
             <div className="nav-divider" />
-            <NavLink to="/Home.jsx" className="logo-link">
-              
+            <NavLink to="/" className="logo-link">
+
               <img
                 src="/images/team/logo-2.jpeg"
                 alt="Punjab College Logo"
