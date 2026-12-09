@@ -1,8 +1,36 @@
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import FaqAccordion from '../../components/FaqAccordion';
 import { Link } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { useReveal, useCounters } from '../../hooks/useScrollEffects';
 import styles from './Home.module.css';
+
+const FAQ_ITEMS = [
+  {
+    question: 'Which degrees can I earn at the Rawalpindi campus?',
+    answer:
+      'Constituent Colleges of UCP let students in cities across Punjab earn Bachelors and ADP degrees from UCP. See the Campus Info page for the programs offered here.',
+  },
+  {
+    question: 'How do I apply for admission?',
+    answer:
+      'Send us your details through the Contact page, call (051) 4421672 or email Principal.rawalpindi@ucp.edu.pk and the campus team will guide you through the admission process.',
+  },
+  {
+    question: 'Where is the campus located?',
+    answer: 'The campus is at D-464, 6th Road, Rawalpindi, Pakistan, 46000.',
+  },
+  {
+    question: 'Can I join student societies?',
+    answer:
+      'Yes. Browse the Societies page to see the clubs and societies run by students and join the ones that match your interests.',
+  },
+  {
+    question: 'How can I stay up to date with campus news?',
+    answer:
+      'Check the Notice Board for announcements and upcoming events, and subscribe to the newsletter in the footer.',
+  },
+];
 
 export default function Home() {
   useDocumentTitle(null);
@@ -154,6 +182,12 @@ export default function Home() {
       </section>
 
       
+      <FaqAccordion
+        title="Frequently asked questions"
+        intro="Quick answers about studying at the UCP Rawalpindi campus."
+        items={FAQ_ITEMS}
+      />
+
       <section className={styles['ad-section']}>
         <div className={styles['ad-inner']}>
           <div className={`${styles['ad-card']} reveal`} onClick={handleCardClick}>
