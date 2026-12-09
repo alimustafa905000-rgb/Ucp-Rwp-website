@@ -79,7 +79,7 @@ export default function Dashboard() {
   const notices = noticesService.all().length;
   const magazines = magazinesService.all().length;
   const projects = projectsService.all().length;
-  const unread = contactsService.all().filter((m) => !m.read).length;
+  const unread = contactsService.all().filter((m) => (m.status || "unread") === "unread").length;
   const messages = contactsService.all().length;
   const societyTotal = SOCIETIES.reduce((sum, s) => {
     const svc = createLocalCrudService({ key: s.storageKey, defaults: [] });

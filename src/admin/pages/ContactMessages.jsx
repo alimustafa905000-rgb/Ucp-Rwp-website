@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { contactsService } from "../services";
+import { contactsService, contactSettingsService } from "../services";
 
 export default function ContactMessages() {
   // ---------- State ----------
@@ -14,7 +14,11 @@ export default function ContactMessages() {
 
   // ---------- Load data ----------
   useEffect(() => {
-    const serviceData = contactsService.get() || {};
+    // Messages live in the inbox list; the other sections are saved as settings
+    const serviceData = {
+      ...(contactSettingsService.get() || {}),
+      messages: contactsService.all(),
+    };
     const fullData = {
       hero: serviceData.hero || {
         title: "Contact Us",
@@ -79,7 +83,7 @@ export default function ContactMessages() {
 
   const deleteMessage = (id) => {
     if (!window.confirm("Delete this message?")) return;
-    contactsService.delete?.(id); // if service supports delete
+    contactsService.remove(id);
     setData((s) => ({
       ...s,
       messages: s.messages.filter((m) => m.id !== id),
@@ -143,7 +147,9 @@ export default function ContactMessages() {
 
   // ---------- Save all ----------
   const saveAll = () => {
-    contactsService.update(data);
+    // Messages are saved one by one as they change; only settings are stored here
+    const { hero, contactInfo, departments, emailSettings } = data;
+    contactSettingsService.update({ hero, contactInfo, departments, emailSettings });
     toast.success("All changes saved");
   };
 
