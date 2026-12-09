@@ -7,6 +7,7 @@ import "./styles/global.css";
 
 
 import App from "./App.jsx";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import AdminAuthProvider from "./admin/context/AdminAuthContext";
 import AdminThemeProvider from "./admin/context/AdminThemeContext";
@@ -16,7 +17,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <AdminThemeProvider>
         <AdminAuthProvider>
-          <App />
+          <ErrorBoundary>
+            <App />
+          </ErrorBoundary>
           <Toaster position="top-right" />
         </AdminAuthProvider>
       </AdminThemeProvider>
