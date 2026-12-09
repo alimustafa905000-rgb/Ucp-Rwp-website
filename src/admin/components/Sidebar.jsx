@@ -3,8 +3,18 @@ import clsx from "clsx";
 import { useState } from "react";
 import { SOCIETIES } from "../config/societies";
 import {
-  
-  
+  Bell,
+  BookOpen,
+  Building2,
+  ChevronDown,
+  FolderKanban,
+  Home,
+  Info,
+  LayoutDashboard,
+  MessageSquare,
+  Settings,
+  Users,
+  X,
 } from "lucide-react";
 
 const nav = ({ isActive }) =>
