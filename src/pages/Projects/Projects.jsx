@@ -1,4 +1,6 @@
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import SmartImage from '../../components/SmartImage';
+import { normalizeLink } from '../../utils/assets';
 import styles from './Projects.module.css';
 
  
@@ -160,17 +162,10 @@ export default function Projects() {
             {PROJECTS.map(project => (
               <div key={project.id} className={styles.card}>
                 <div className={styles['card-image-wrap']}>
-                  <img
+                  <SmartImage
                     src={project.image}
                     alt={project.title}
                     className={styles['card-image']}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = ''; // or a placeholder image
-                      e.target.parentElement.style.background = '#e2e8f0';
-                      e.target.parentElement.innerHTML = `<span style="color:#94a3b8;font-size:14px;">No image</span>`;
-                    }}
                   />
                 </div>
                 <div className={styles['card-body']}>
@@ -181,14 +176,16 @@ export default function Projects() {
                       <span key={tech} className={styles['tech-pill']}>{tech}</span>
                     ))}
                   </div>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles['card-link']}
-                  >
-                    View Project →
-                  </a>
+                  {normalizeLink(project.link) && (
+                    <a
+                      href={normalizeLink(project.link)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles['card-link']}
+                    >
+                      View Project →
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
