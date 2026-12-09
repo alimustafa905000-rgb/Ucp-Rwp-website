@@ -1,4 +1,5 @@
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { useMemo, useState } from 'react';
 import { useReveal } from '../../hooks/useScrollEffects';
 import './NoticeBoard.css';
 
@@ -43,9 +44,24 @@ const EVENTS = [
   { day: '28', month: 'Jul', color: '#059669', title: 'Alumni Homecoming Weekend', time: 'All Day • Campus Grounds' },
 ];
 
+const CATEGORIES = ['All', ...new Set(ANNOUNCEMENTS.map((a) => a.tag))];
+
 export default function NoticeBoard() {
   useDocumentTitle('Notice Board');
-  useReveal(); 
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+
+  const visibleAnnouncements = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ANNOUNCEMENTS.filter((a) => {
+      const matchesCategory = category === 'All' || a.tag === category;
+      const matchesQuery =
+        !q || a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
+      return matchesCategory && matchesQuery;
+    });
+  }, [query, category]);
+
+  useReveal([visibleAnnouncements.length]);
 
   return (
     <>
@@ -63,8 +79,39 @@ export default function NoticeBoard() {
       <div className="main-content">
         <div className="announcements-col">
           <h2 className="section-title reveal reveal-up">Latest Announcements</h2>
+
+          <div className="nb-toolbar">
+            <input
+              type="search"
+              className="nb-search"
+              placeholder="Search announcements…"
+              aria-label="Search announcements"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <div className="nb-chips" role="group" aria-label="Filter by category">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`nb-chip${category === c ? ' nb-chip-active' : ''}`}
+                  aria-pressed={category === c}
+                  onClick={() => setCategory(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {visibleAnnouncements.length === 0 && (
+            <p className="nb-empty" role="status">
+              No announcements match your search.
+            </p>
+          )}
+
           <div className="announcement-list">
-            {ANNOUNCEMENTS.map((a, idx) => (
+            {visibleAnnouncements.map((a, idx) => (
               <div
                 key={a.title}
                 className="announcement-card reveal reveal-up"

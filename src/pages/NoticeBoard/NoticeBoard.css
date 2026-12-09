@@ -764,3 +764,64 @@
     padding: 10px 14px;
   }
 }
+/* ---------- Search & category filter ---------- */
+.nb-toolbar {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb-search {
+  width: 100%;
+  max-width: 420px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nb-search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.nb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nb-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  background: #fff;
+  color: #5a6b8a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nb-chip:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.nb-chip-active,
+.nb-chip-active:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.nb-empty {
+  padding: 28px 0;
+  color: #5a6b8a;
+}
