@@ -10,6 +10,7 @@ import CampusInfo from "./pages/CampusInfo/CampusInfo";
 import NoticeBoard from "./pages/NoticeBoard/NoticeBoard";
 import EMagazine from "./pages/EMagazine/EMagazine";
 import Projects from "./pages/Projects/Projects";
+import NotFound from "./pages/NotFound/NotFound";
 
 import AdminLogin from "./admin/pages/AdminLogin";
 import AdminShell from "./admin/components/AdminShell";
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/e-magazine" element={<EMagazine />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
 
       {/* ADMIN LOGIN */}
@@ -74,8 +76,6 @@ export default function App() {
         <Route path="settings" element={<AdminSettings />} /> 
       </Route>
 
-      
-      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

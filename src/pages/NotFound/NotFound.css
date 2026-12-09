@@ -1,0 +1,66 @@
+.nf-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 60px;
+}
+
+.nf-card {
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  background: #fff;
+  border-radius: var(--radius, 20px);
+  box-shadow: var(--shadow, 0 4px 24px rgba(11, 26, 51, 0.07));
+  padding: 48px 32px;
+}
+
+.nf-code {
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nf-title {
+  margin-top: 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--dark, #0b1a33);
+}
+
+.nf-desc {
+  margin-top: 10px;
+  color: var(--text-muted, #5a6b8a);
+  line-height: 1.6;
+}
+
+.nf-links {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.nf-link {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #dbe4f3;
+  color: var(--blue-accent, #2563eb);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nf-link:hover,
+.nf-link:focus-visible {
+  background: var(--blue-accent, #2563eb);
+  border-color: var(--blue-accent, #2563eb);
+  color: #fff;
+}
