@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useReveal } from '../../hooks/useScrollEffects';
 import './NoticeBoard.css';
 
@@ -43,6 +44,7 @@ const EVENTS = [
 ];
 
 export default function NoticeBoard() {
+  useDocumentTitle('Notice Board');
   useReveal(); 
 
   return (

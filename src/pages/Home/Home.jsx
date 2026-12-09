@@ -1,9 +1,11 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { Link } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { useReveal, useCounters } from '../../hooks/useScrollEffects';
 import styles from './Home.module.css';
 
 export default function Home() {
+  useDocumentTitle(null);
   useReveal();
   useCounters();
 

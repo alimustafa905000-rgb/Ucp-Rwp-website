@@ -1,8 +1,10 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useRef, useState } from 'react';
 import { useReveal } from '../../hooks/useScrollEffects';
 import styles from './Contact.module.css';
 
 export default function Contact() {
+  useDocumentTitle('Contact Us');
   useReveal();
   const formRef = useRef(null);
   const [charCount, setCharCount] = useState(0);

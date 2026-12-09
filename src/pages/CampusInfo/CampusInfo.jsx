@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useReveal, useDataCountCounters } from '../../hooks/useScrollEffects';
 import './CampusInfo.css'; // Import the CSS
 
@@ -90,6 +91,7 @@ function FeeTable({ title, icon, color, rows }) {
 }
 
 export default function CampusInfo() {
+  useDocumentTitle('Campus Info');
   useReveal();
   useDataCountCounters();
 

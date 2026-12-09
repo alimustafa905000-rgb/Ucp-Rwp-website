@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import styles from './Projects.module.css';
 
  
@@ -134,6 +135,7 @@ const PROJECTS = [
 
 
 export default function Projects() {
+  useDocumentTitle('Projects');
   return (
     <div className={styles.page}>
      

@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 // src/pages/Societies/Societies.jsx
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
@@ -18,6 +19,7 @@ function initialsOf(name) {
 }
 
 export default function Societies() {
+  useDocumentTitle('Societies');
   const { societyKey } = useParams();
   const [allSocieties, setAllSocieties] = useState([]);
   const [loading, setLoading] = useState(true);

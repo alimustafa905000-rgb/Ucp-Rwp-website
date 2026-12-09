@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useEffect, useState } from 'react';
 import './EMagazine.css';
 
@@ -28,6 +29,7 @@ const DUMMY_MAGAZINES = [
 ];
 
 export default function EMagazine() {
+  useDocumentTitle('E-Magazine');
   const [magazines, setMagazines] = useState([]);
   const [selectedMag, setSelectedMag] = useState(null);
   const [coverExists, setCoverExists] = useState({});

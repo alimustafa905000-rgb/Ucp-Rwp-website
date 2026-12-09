@@ -1,7 +1,9 @@
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import React from 'react';
 import './about.css'; // Import the CSS for about page
 
 export default function About() {
+  useDocumentTitle('About');
   return (
     <>
       
