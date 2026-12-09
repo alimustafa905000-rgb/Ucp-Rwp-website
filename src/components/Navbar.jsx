@@ -33,6 +33,29 @@ export default function Navbar({ scrolled }) {
     return () => document.removeEventListener('click', handleDocClick);
   }, []);
 
+  // Close the mobile menu with Escape and return focus to the toggle button
+  useEffect(() => {
+    if (!open) return undefined;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  // Prevent the page behind the open menu from scrolling
+  useEffect(() => {
+    if (!open) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   return (
     <>
       <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
@@ -79,10 +102,13 @@ export default function Navbar({ scrolled }) {
 
           <a href="tel:0514421672" className="nav-phone">📞 (051) 4421672</a>
 
-          <div
+          <button
+            type="button"
             className="hamburger"
             id="hamburger"
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobileMenu"
             ref={hamburgerRef}
             onClick={(e) => {
               e.stopPropagation();
@@ -90,7 +116,7 @@ export default function Navbar({ scrolled }) {
             }}
           >
             <span></span><span></span><span></span>
-          </div>
+          </button>
         </div>
       </nav>
 
