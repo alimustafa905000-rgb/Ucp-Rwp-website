@@ -825,3 +825,20 @@
   padding: 28px 0;
   color: #5a6b8a;
 }
+
+.nb-cal-btn {
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nb-cal-btn:hover,
+.nb-cal-btn:focus-visible {
+  text-decoration: underline;
+}

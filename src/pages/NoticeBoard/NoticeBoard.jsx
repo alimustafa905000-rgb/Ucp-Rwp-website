@@ -1,6 +1,7 @@
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useMemo, useState } from 'react';
 import { useReveal } from '../../hooks/useScrollEffects';
+import { downloadEventIcs } from '../../utils/calendar';
 import './NoticeBoard.css';
 
 const ANNOUNCEMENTS = [
@@ -43,6 +44,8 @@ const EVENTS = [
   { day: '15', month: 'Jul', color: '#D97706', title: 'Scholarship Application Deadline', time: '5:00 PM • Online' },
   { day: '28', month: 'Jul', color: '#059669', title: 'Alumni Homecoming Weekend', time: 'All Day • Campus Grounds' },
 ];
+
+const EVENT_YEAR = 2026;
 
 const CATEGORIES = ['All', ...new Set(ANNOUNCEMENTS.map((a) => a.tag))];
 
@@ -147,6 +150,14 @@ export default function NoticeBoard() {
                   <div className="event-info">
                     <div className="e-title">{e.title}</div>
                     <div className="e-time">{e.time}</div>
+                    <button
+                      type="button"
+                      className="nb-cal-btn"
+                      onClick={() => downloadEventIcs(e, EVENT_YEAR)}
+                      aria-label={`Add ${e.title} to your calendar`}
+                    >
+                      📅 Add to calendar
+                    </button>
                   </div>
                 </div>
               ))}
