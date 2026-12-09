@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { contactsService, contactSettingsService } from "../services";
+import { toCsv, downloadCsv } from "../../utils/csv";
 
 export default function ContactMessages() {
   // ---------- State ----------
@@ -201,6 +202,23 @@ export default function ContactMessages() {
     const matchDate = dateFilter ? m.createdAt?.startsWith(dateFilter) : true;
     return matchSearch && matchStatus && matchDate;
   });
+
+  // ---------- Export ----------
+  const exportCsv = () => {
+    if (filteredMessages.length === 0) return toast.error("No messages to export");
+    const csv = toCsv(filteredMessages, [
+      { key: "createdAt", label: "Date" },
+      { key: "name", label: "Name" },
+      { key: "email", label: "Email" },
+      { key: "phone", label: "Phone" },
+      { key: "city", label: "City" },
+      { key: "interest", label: "Interest" },
+      { key: "status", label: "Status" },
+      { key: "message", label: "Message" },
+    ]);
+    downloadCsv(`contact-messages-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+    toast.success(`Exported ${filteredMessages.length} message(s)`);
+  };
 
   // ---------- Render ----------
   return (
@@ -403,6 +421,12 @@ export default function ContactMessages() {
       <section>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-xl font-semibold">Contact Messages</h2>
+          <button
+            onClick={exportCsv}
+            className="rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-slate-700"
+          >
+            Export CSV ({filteredMessages.length})
+          </button>
         </div>
 
         {/* Filters */}
