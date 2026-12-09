@@ -1,8 +1,36 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import { localDb } from '../admin/services/localDb';
 import { NAV_LINKS } from './Navbar';
 import './Footer.css';
 
+const SUBSCRIBERS_KEY = 'uni_newsletterSubscribers';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function Footer() {
+  const [email, setEmail] = useState('');
+
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const value = email.trim().toLowerCase();
+
+    if (!EMAIL_PATTERN.test(value)) {
+      toast.error('Please enter a valid email address.');
+      return;
+    }
+
+    const subscribers = localDb.read(SUBSCRIBERS_KEY, []);
+    if (subscribers.some((s) => s.email === value)) {
+      toast('You are already subscribed.', { icon: 'ℹ️' });
+      return;
+    }
+
+    localDb.write(SUBSCRIBERS_KEY, [...subscribers, { email: value, subscribedAt: new Date().toISOString() }]);
+    setEmail('');
+    toast.success('Thanks for subscribing!');
+  }
+
   return (
     <footer>
       <div className="footer-inner">
@@ -58,10 +86,16 @@ export default function Footer() {
           <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, marginBottom: '16px' }}>
             Get the latest announcements, scholarship news, and campus stories right in your inbox.
           </p>
-          <div className="newsletter-form">
-            <input type="email" placeholder="Your email" />
-            <button type="button">Subscribe</button>
-          </div>
+          <form className="newsletter-form" onSubmit={handleSubscribe} noValidate>
+            <input
+              type="email"
+              placeholder="Your email"
+              aria-label="Email address for the newsletter"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <button type="submit">Subscribe</button>
+          </form>
           <div className="footer-sub">No spam, unsubscribe anytime.</div>
         </div>
       </div>
