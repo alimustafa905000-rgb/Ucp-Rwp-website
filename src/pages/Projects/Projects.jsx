@@ -1,4 +1,5 @@
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { useMemo, useState } from 'react';
 import SmartImage from '../../components/SmartImage';
 import { normalizeLink } from '../../utils/assets';
 import styles from './Projects.module.css';
@@ -138,6 +139,46 @@ const PROJECTS = [
 
 export default function Projects() {
   useDocumentTitle('Projects');
+
+  const [query, setQuery] = useState('');
+  const [activeTag, setActiveTag] = useState('All');
+
+  // Most common technologies, used as quick filter chips
+  const topTags = useMemo(() => {
+    const counts = new Map();
+    PROJECTS.forEach((p) => {
+      p.tech.forEach((t) => {
+        const tag = t.trim().replace(/^\./, '');
+        counts.set(tag, (counts.get(tag) || 0) + 1);
+      });
+    });
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([tag]) => tag);
+  }, []);
+
+  const visibleProjects = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PROJECTS.filter((p) => {
+      const tags = p.tech.map((t) => t.trim().replace(/^\./, ''));
+      const matchesTag = activeTag === 'All' || tags.includes(activeTag);
+      const matchesQuery =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        tags.some((t) => t.toLowerCase().includes(q));
+      return matchesTag && matchesQuery;
+    });
+  }, [query, activeTag]);
+
+  const hasFilters = query.trim() !== '' || activeTag !== 'All';
+
+  function clearFilters() {
+    setQuery('');
+    setActiveTag('All');
+  }
+
   return (
     <div className={styles.page}>
      
@@ -158,8 +199,49 @@ export default function Projects() {
       
       <section className={styles.grid}>
         <div className={styles['grid-inner']}>
+          <div className={styles.toolbar}>
+            <input
+              type="search"
+              className={styles.search}
+              placeholder="Search projects, technologies…"
+              aria-label="Search projects"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <div className={styles.chips} role="group" aria-label="Filter by technology">
+              {['All', ...topTags].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`${styles.chip}${activeTag === tag ? ` ${styles['chip-active']}` : ''}`}
+                  aria-pressed={activeTag === tag}
+                  onClick={() => setActiveTag(tag)}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+            <p className={styles.count} aria-live="polite">
+              Showing {visibleProjects.length} of {PROJECTS.length} projects
+              {hasFilters && (
+                <button type="button" className={styles.clear} onClick={clearFilters}>
+                  Clear filters
+                </button>
+              )}
+            </p>
+          </div>
+
+          {visibleProjects.length === 0 && (
+            <div className={styles.empty}>
+              <p>No projects match your search.</p>
+              <button type="button" className={styles.clear} onClick={clearFilters}>
+                Reset and show all
+              </button>
+            </div>
+          )}
+
           <div className={styles['cards-grid']}>
-            {PROJECTS.map(project => (
+            {visibleProjects.map(project => (
               <div key={project.id} className={styles.card}>
                 <div className={styles['card-image-wrap']}>
                   <SmartImage
