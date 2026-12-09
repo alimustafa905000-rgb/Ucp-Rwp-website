@@ -21,6 +21,10 @@ export default function Layout() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <div id="scroll-progress" style={{ width: `${progress}%` }} />
 
       <button
@@ -34,7 +38,7 @@ export default function Layout() {
 
       <Navbar scrolled={scrolled} />
 
-      <main key={location.pathname} className={transitionStage}>
+      <main id="main-content" tabIndex={-1} key={location.pathname} className={transitionStage}>
         <Outlet />
       </main>
 
